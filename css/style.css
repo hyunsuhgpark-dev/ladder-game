@@ -1,0 +1,532 @@
+/* ═══════════════════════════════════════════════════════════════
+   style.css — 사다리 타기 · 아케이드 게임쇼 스타일
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── CSS 변수 & 리셋 ──────────────────────────────────────────── */
+:root {
+  --bg-deep:      #080d1a;
+  --bg-card:      #0d1629;
+  --bg-panel:     #111c35;
+  --border:       rgba(100, 160, 255, 0.18);
+  --border-glow:  rgba(100, 160, 255, 0.5);
+  --accent:       #3a86ff;
+  --accent2:      #ff9f1c;
+  --text-primary: #e8f0fe;
+  --text-muted:   #7a92c4;
+  --grid-color:   rgba(58, 134, 255, 0.06);
+  --font-display: 'Orbitron', sans-serif;
+  --font-body:    'Noto Sans KR', sans-serif;
+  --radius:       14px;
+  --shadow-card:  0 24px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--border);
+  --transition:   350ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { height: 100%; }
+
+body {
+  min-height: 100%;
+  font-family: var(--font-body);
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  overflow: hidden;
+
+  /* 그리드 패턴 배경 */
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ─── 화면 기본 레이아웃 ───────────────────────────────────────── */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.screen.hidden { display: none; }
+
+/* 게임 화면 등장 트랜지션 */
+#game-screen {
+  opacity: 0;
+  transform: translateY(16px);
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  gap: 0;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+#game-screen.hidden {
+  display: none;
+}
+
+#game-screen.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── 설정 화면 ────────────────────────────────────────────────── */
+.setup-card {
+  width: min(520px, 92vw);
+  background: var(--bg-card);
+  border-radius: 24px;
+  padding: 40px 36px 36px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 카드 상단 광선 효과 */
+.setup-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%; transform: translateX(-50%);
+  width: 60%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.setup-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.title-badge {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--accent);
+  background: rgba(58, 134, 255, 0.12);
+  border: 1px solid rgba(58, 134, 255, 0.3);
+  border-radius: 20px;
+  padding: 4px 14px;
+  text-transform: uppercase;
+}
+
+.title {
+  font-family: var(--font-body);
+  font-weight: 900;
+  font-size: 2.4rem;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 3px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* ─── 입력 그룹 ─────────────────────────────────────────────────── */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-group label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.label-icon { font-style: normal; }
+
+.hint {
+  margin-left: auto;
+  font-weight: 400;
+  font-size: 0.74rem;
+  color: rgba(122, 146, 196, 0.6);
+}
+
+textarea {
+  width: 100%;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  resize: vertical;
+  line-height: 1.6;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+}
+
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(58, 134, 255, 0.15);
+}
+
+/* ─── 설정 화면 버튼 ─────────────────────────────────────────────── */
+.setup-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+  flex-shrink: 0;
+}
+
+.icon-btn:hover {
+  background: rgba(58, 134, 255, 0.12);
+  border-color: var(--accent);
+}
+
+.start-btn {
+  flex: 1;
+  height: 52px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--accent), #2667d4);
+  border: none;
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(58, 134, 255, 0.35);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.start-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(58, 134, 255, 0.5);
+}
+
+.start-btn:active { transform: translateY(0); }
+
+.btn-arrow {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* ─── 게임 화면 레이아웃 ─────────────────────────────────────────── */.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: rgba(13, 22, 41, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  z-index: 10;
+  gap: 12px;
+}
+
+.game-title {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  color: var(--accent);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.phase-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent2);
+  letter-spacing: 0.5px;
+}
+
+.phase-label.pulse {
+  animation: pulseFade 0.5s ease-out;
+}
+
+@keyframes pulseFade {
+  0%   { opacity: 0; transform: scale(0.9); }
+  60%  { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.reset-btn {
+  background: rgba(255, 159, 28, 0.15);
+  border: 1px solid rgba(255, 159, 28, 0.4);
+  color: var(--accent2);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background var(--transition);
+  white-space: nowrap;
+}
+
+.reset-btn:hover { background: rgba(255, 159, 28, 0.28); }
+.reset-btn.hidden { display: none; }
+
+/* ─── 레이블 행 ─────────────────────────────────────────────────── */
+.labels-row {
+  display: flex;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding: 6px 0;
+}
+
+.top-labels-row {
+  border-bottom: 1px solid var(--border);
+  background: rgba(13, 22, 41, 0.7);
+}
+
+.bottom-labels-row {
+  border-top: 1px solid var(--border);
+  background: rgba(13, 22, 41, 0.7);
+}
+
+/* 개별 레이블 (공통) */
+.player-label,
+.prize-label {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-size: clamp(0.62rem, 1.5vw, 0.9rem);
+  font-weight: 700;
+  padding: 5px 4px;
+  border-radius: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+              text-shadow 0.4s ease,
+              color 0.4s ease;
+}
+
+/* 참가자 이름 — 고유 색 적용 */
+.player-label {
+  color: var(--color, var(--text-primary));
+  text-shadow: 0 0 12px var(--color, transparent);
+}
+
+/* 결과 레이블 */
+.prize-label {
+  color: var(--text-muted);
+  border: 1px solid transparent;
+}
+
+/* 하이라이트 상태 */
+.player-label.highlighted,
+.prize-label.highlighted {
+  color: var(--color, var(--accent2));
+  text-shadow: 0 0 16px var(--color, var(--accent2)),
+               0 0 32px var(--color, var(--accent2));
+}
+
+/* 결과 공개 애니메이션 */
+.prize-label.reveal {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--color, var(--border-glow));
+  box-shadow: 0 0 12px var(--color, transparent);
+  transform: scale(1.08);
+  color: var(--color, var(--accent2));
+  animation: revealBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes revealBounce {
+  0%   { transform: scale(0.8); opacity: 0.4; }
+  70%  { transform: scale(1.12); }
+  100% { transform: scale(1.08); opacity: 1; }
+}
+
+/* ─── Canvas 래퍼 ────────────────────────────────────────────────── */
+.canvas-wrapper {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 40%, rgba(13, 30, 65, 0.9) 0%, var(--bg-deep) 100%);
+}
+
+#ladder-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ─── 반응형 조정 ────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .setup-card {
+    padding: 28px 20px 24px;
+    border-radius: 18px;
+  }
+
+  .title { font-size: 1.9rem; }
+
+  .game-header {
+    padding: 8px 12px;
+  }
+
+  .game-title { display: none; }
+}
+
+@media (max-height: 600px) {
+  .setup-card { gap: 16px; }
+  .title { font-size: 1.8rem; }
+  .labels-row { padding: 3px 0; }
+  .player-label, .prize-label { padding: 3px 2px; }
+}
+
+/* ─── 당첨자 발표 오버레이 ────────────────────────────────────────── */
+.winners-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px 20px 60px; /* 하단 힌트 공간 확보 */
+  pointer-events: none;     /* 클릭은 canvas-wrapper에서 받음 */
+  z-index: 20;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(8, 13, 26, 0.82) 40%,
+    rgba(8, 13, 26, 0.55) 100%
+  );
+  backdrop-filter: blur(2px);
+}
+
+.winners-overlay.hidden { display: none; }
+
+.winners-title {
+  font-family: var(--font-body);
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  font-weight: 900;
+  color: var(--accent2);
+  text-shadow: 0 0 20px var(--accent2), 0 0 40px rgba(255, 159, 28, 0.4);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+  animation: titleAppear 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes titleAppear {
+  from { opacity: 0; transform: scale(0.7) translateY(-10px); }
+  to   { opacity: 1; transform: scale(1)   translateY(0); }
+}
+
+/* 개별 당첨자 카드 */
+.winner-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 28px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 0 20px rgba(0, 0, 0, 0.4),
+    0 0 0 1px var(--color, transparent),
+    inset 0 0 12px rgba(255, 255, 255, 0.03);
+
+  /* 순차 등장 — delay는 JS에서 인라인 설정 */
+  opacity: 0;
+  animation: cardSlideUp 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes cardSlideUp {
+  from { opacity: 0; transform: translateY(28px) scale(0.88); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+.winner-name {
+  font-family: var(--font-body);
+  font-size: clamp(1.4rem, 4vw, 2.4rem);
+  font-weight: 900;
+  color: var(--color, #fff);
+  text-shadow:
+    0 0 16px var(--color, #fff),
+    0 0 36px var(--color, rgba(255,255,255,0.4));
+  white-space: nowrap;
+}
+
+.winner-arrow {
+  font-size: clamp(1rem, 2.5vw, 1.6rem);
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.winner-prize {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 3vw, 1.8rem);
+  font-weight: 700;
+  color: var(--accent2);
+  text-shadow: 0 0 12px rgba(255, 159, 28, 0.6);
+  white-space: nowrap;
+}
+
+/* 오버레이 하단 클릭 유도 힌트 */
+.overlay-click-hint {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(0.72rem, 1.8vw, 0.88rem);
+  color: rgba(200, 220, 255, 0.55);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  animation: hintPulse 2.2s ease-in-out infinite;
+}
+
+/* 리플레이 모드 복귀 버튼 */
+.replay-hint {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(58, 134, 255, 0.18);
+  border: 1px solid rgba(58, 134, 255, 0.5);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: clamp(0.8rem, 2vw, 0.95rem);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 9px 22px;
+  border-radius: 24px;
+  white-space: nowrap;
+  pointer-events: none; /* 클릭은 canvas-wrapper에서 받음 */
+  z-index: 25;
+  animation: hintPulse 2.2s ease-in-out infinite;
+}
+
+.replay-hint.hidden { display: none; }
+
+@keyframes hintPulse {
+  0%, 100% { opacity: 0.5; transform: translateX(-50%) translateY(0); }
+  50%       { opacity: 1;   transform: translateX(-50%) translateY(-4px); }
+}
+

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>사다리 타기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════ 설정 화면 ══════════════════ -->
+  <div id="setup-screen" class="screen">
+    <div class="setup-card">
+
+      <header class="setup-header">
+        <div class="title-badge">LADDER</div>
+        <h1 class="title">사다리 타기</h1>
+        <p class="subtitle">Ghost Leg Game</p>
+      </header>
+
+      <div class="input-group">
+        <label for="names-input">
+          <span class="label-icon">👤</span> 참가자 명단
+          <span class="hint">쉼표 또는 줄바꿈으로 구분</span>
+        </label>
+        <textarea id="names-input" rows="4" spellcheck="false"
+          placeholder="이름1, 이름2, 이름3 ..."></textarea>
+      </div>
+
+      <div class="input-group">
+        <label for="prizes-input">
+          <span class="label-icon">🏆</span> 당첨 결과
+          <span class="hint">참가자 수와 맞추면 정확해요</span>
+        </label>
+        <textarea id="prizes-input" rows="3" spellcheck="false"
+          placeholder="1등, 2등, 꽝 ..."></textarea>
+      </div>
+
+      <div class="setup-actions">
+        <button id="sound-toggle" class="icon-btn" title="사운드 끄기">🔊</button>
+        <button id="start-btn" class="start-btn">
+          <span class="btn-text">시작하기</span>
+          <span class="btn-arrow">▶</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════ 게임 화면 ══════════════════ -->
+  <div id="game-screen" class="screen hidden">
+
+    <!-- 헤더 바 -->
+    <div class="game-header">
+      <div class="game-title">사다리 타기</div>
+      <div id="phase-label" class="phase-label">준비 중...</div>
+      <button id="reset-btn" class="reset-btn hidden">↩ 다시하기</button>
+    </div>
+
+    <!-- 상단 이름 레이블 -->
+    <div id="top-labels" class="labels-row top-labels-row"></div>
+
+    <!-- Canvas 영역 -->
+    <div class="canvas-wrapper">
+      <canvas id="ladder-canvas"></canvas>
+      <!-- 당첨자 발표 오버레이 -->
+      <div id="winners-overlay" class="winners-overlay hidden"></div>
+      <!-- 리플레이 중 표시되는 복귀 힌트 -->
+      <div id="replay-hint" class="replay-hint hidden">🏆 결과 보기</div>
+    </div>
+
+    <!-- 하단 결과 레이블 -->
+    <div id="bottom-labels" class="labels-row bottom-labels-row"></div>
+
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
